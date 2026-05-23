@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>解き放ちの哲学 ｜ 還る場所</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F6F1E7;
+    --paper-deep:#EFE7D6;
+    --ink:#2C2723;
+    --ink-soft:#6A6155;
+    --moss:#6E7C5B;
+    --moss-deep:#4E5B3F;
+    --water:#92ABA8;
+    --sun:#D7A05C;
+    --line:rgba(44,39,35,.14);
+    --serif:"Shippori Mincho B1",serif;
+    --sans:"Zen Kaku Gothic New",sans-serif;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.95;
+    font-weight:300;
+    letter-spacing:.04em;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  /* 紙の粒子（グレイン） */
+  body::after{
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:9;
+    opacity:.05;mix-blend-mode:multiply;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .wrap{max-width:880px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+  section{position:relative}
+
+  /* 水彩のにじみ */
+  .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.5;z-index:0;pointer-events:none}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:120px 0 90px;overflow:hidden}
+  .hero .blob.b1{width:520px;height:520px;background:radial-gradient(circle,#B7C7A8,transparent 70%);top:-120px;right:-160px}
+  .hero .blob.b2{width:460px;height:460px;background:radial-gradient(circle,#CFE0DC,transparent 70%);bottom:-140px;left:-180px;opacity:.6}
+  .hero .blob.b3{width:300px;height:300px;background:radial-gradient(circle,#EBC79A,transparent 70%);top:40%;left:10%;opacity:.4}
+  .kicker{font-size:.72rem;letter-spacing:.5em;color:var(--moss);font-weight:500;margin-bottom:38px;padding-left:.5em}
+  .hero h1{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(1.5rem,5.4vw,2.5rem);
+    line-height:2.05;letter-spacing:.03em;color:var(--ink);
+  }
+  .hero h1 .em{
+    background:linear-gradient(transparent 62%,rgba(215,160,92,.32) 62%);
+    padding:0 .05em;
+  }
+  .hero h1 .break{display:block;margin-top:1.1em;font-size:.9em;color:var(--moss-deep)}
+  .hero h1 .dash{color:var(--sun)}
+  .scrollcue{margin-top:64px;display:flex;align-items:center;gap:14px;color:var(--ink-soft);font-size:.74rem;letter-spacing:.3em}
+  .scrollcue .l{width:54px;height:1px;background:var(--ink-soft);animation:breathe 3.4s ease-in-out infinite}
+  @keyframes breathe{0%,100%{transform:scaleX(.4);opacity:.4;transform-origin:left}50%{transform:scaleX(1);opacity:1;transform-origin:left}}
+
+  /* ---------- 区切りの源流ライン ---------- */
+  .stream{display:block;width:100%;height:46px;color:var(--water);opacity:.5}
+
+  /* ---------- 共通セクション見出し ---------- */
+  .label{font-size:.7rem;letter-spacing:.42em;color:var(--moss);font-weight:500;margin-bottom:26px}
+  .stitle{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,4vw,2rem);line-height:1.7;letter-spacing:.04em;margin-bottom:34px}
+
+  /* ---------- 問いかけ ---------- */
+  .ask{padding:118px 0 110px;text-align:center}
+  .ask p{
+    font-family:var(--serif);font-weight:400;
+    font-size:clamp(1.15rem,3.2vw,1.5rem);line-height:2.4;color:var(--ink);
+  }
+  .ask p .soft{color:var(--ink-soft);font-size:.86em}
+
+  /* ---------- 思想 ---------- */
+  .philosophy{padding:104px 0;background:var(--paper-deep);position:relative;overflow:hidden}
+  .philosophy .blob{width:440px;height:440px;background:radial-gradient(circle,#C2D0B3,transparent 70%);top:-120px;right:-150px;opacity:.45}
+  .creed{
+    font-family:var(--serif);font-weight:500;
+    font-size:clamp(1.2rem,3.4vw,1.7rem);line-height:2.2;letter-spacing:.04em;
+    border-left:2px solid var(--sun);padding-left:28px;margin-bottom:56px;color:var(--ink);
+  }
+  .lead{font-size:1rem;line-height:2.2;color:var(--ink-soft);max-width:640px}
+  .lead .mark{color:var(--moss-deep);font-weight:500}
+
+  .motifs{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:74px}
+  .motif{text-align:center}
+  .motif .ic{width:58px;height:58px;margin:0 auto 22px;color:var(--moss);opacity:.85}
+  .motif h3{font-family:var(--serif);font-weight:500;font-size:1.12rem;letter-spacing:.08em;margin-bottom:14px}
+  .motif p{font-size:.86rem;line-height:1.95;color:var(--ink-soft)}
+
+  /* ---------- 物語 ---------- */
+  .story{padding:120px 0}
+  .story .narr{font-size:1rem;line-height:2.35;color:var(--ink)}
+  .story .narr p{margin-bottom:1.9em}
+  .story .narr .rule{width:46px;height:1px;background:var(--line);margin:3em auto;border:0}
+  .story .narr em{
+    font-style:normal;font-family:var(--serif);font-weight:500;
+    background:linear-gradient(transparent 64%,rgba(146,171,168,.3) 64%);
+  }
+  .story .narr .punch{
+    font-family:var(--serif);font-weight:500;font-size:1.18rem;color:var(--moss-deep);
+    line-height:2;letter-spacing:.03em;
+  }
+
+  /* ---------- 変容 ---------- */
+  .shift{padding:108px 0;background:var(--paper-deep);position:relative;overflow:hidden}
+  .shift .blob{width:400px;height:400px;background:radial-gradient(circle,#E7CDA4,transparent 70%);bottom:-130px;left:-120px;opacity:.4}
+  .rows{margin-top:46px}
+  .row{display:grid;grid-template-columns:1fr 42px 1fr;align-items:center;gap:16px;padding:24px 0;border-bottom:1px solid var(--line)}
+  .row:first-child{border-top:1px solid var(--line)}
+  .row .from{color:var(--ink-soft);font-size:.96rem;text-align:right}
+  .row .to{font-family:var(--serif);font-weight:500;color:var(--moss-deep);font-size:1.04rem}
+  .row .arr{color:var(--sun);text-align:center;font-size:1.1rem}
+
+  /* ---------- 提供内容 ---------- */
+  .offer{padding:116px 0}
+  .steps{counter-reset:s;margin-top:40px}
+  .step{display:flex;gap:24px;padding:26px 0;border-bottom:1px solid var(--line)}
+  .step::before{
+    counter-increment:s;content:counter(s,decimal-leading-zero);
+    font-family:var(--serif);color:var(--sun);font-size:1.05rem;font-weight:500;
+    min-width:42px;padding-top:.15em;letter-spacing:.05em;
+  }
+  .step h4{font-family:var(--serif);font-weight:500;font-size:1.1rem;margin-bottom:8px;letter-spacing:.05em}
+  .step p{font-size:.9rem;line-height:1.95;color:var(--ink-soft)}
+  .note{margin-top:34px;font-size:.78rem;color:var(--ink-soft);letter-spacing:.06em;opacity:.8}
+
+  /* ---------- CTA ---------- */
+  .cta{padding:130px 0 120px;text-align:center;position:relative;overflow:hidden}
+  .cta .blob.c1{width:560px;height:560px;background:radial-gradient(circle,#BCCDAE,transparent 70%);top:-160px;left:50%;transform:translateX(-50%);opacity:.45}
+  .cta .blob.c2{width:340px;height:340px;background:radial-gradient(circle,#EBC79A,transparent 70%);bottom:-120px;right:5%;opacity:.4}
+  .cta .invite{font-family:var(--serif);font-weight:500;font-size:clamp(1.3rem,4vw,1.9rem);line-height:1.9;letter-spacing:.04em;margin-bottom:18px}
+  .cta .sub{font-size:.95rem;color:var(--ink-soft);margin-bottom:48px;line-height:2}
+  .btn{
+    display:inline-block;font-family:var(--sans);font-weight:500;letter-spacing:.18em;
+    font-size:.84rem;color:var(--paper);background:var(--moss-deep);
+    padding:20px 52px;border-radius:40px;text-decoration:none;
+    transition:transform .4s cubic-bezier(.2,.7,.3,1),background .4s,box-shadow .4s;
+    box-shadow:0 14px 30px -14px rgba(78,91,63,.6);
+  }
+  .btn:hover{transform:translateY(-3px);background:var(--moss);box-shadow:0 22px 40px -16px rgba(78,91,63,.7)}
+  .ml{margin-top:30px;font-size:.8rem;letter-spacing:.1em}
+  .ml a{color:var(--moss-deep);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:2px}
+  .ml a:hover{border-color:var(--moss-deep)}
+
+  footer{padding:54px 0 60px;text-align:center;border-top:1px solid var(--line)}
+  footer .sig{font-family:var(--serif);font-size:1.05rem;letter-spacing:.3em;color:var(--ink);margin-bottom:10px}
+  footer small{font-size:.7rem;letter-spacing:.2em;color:var(--ink-soft)}
+
+  /* ---------- 出現アニメーション ---------- */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.3,1)}
+  .reveal.in{opacity:1;transform:none}
+  .d1{transition-delay:.12s}.d2{transition-delay:.26s}.d3{transition-delay:.4s}.d4{transition-delay:.54s}
+
+  @media(max-width:680px){
+    .motifs{grid-template-columns:1fr;gap:46px}
+    .row{grid-template-columns:1fr;gap:6px;text-align:left}
+    .row .from{text-align:left}
+    .row .arr{display:none}
+    .row .to::before{content:"↓  ";color:var(--sun)}
+    .creed{padding-left:20px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .scrollcue .l{animation:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <div class="wrap">
+    <div class="kicker reveal">解 き 放 ち の 哲 学</div>
+    <h1>
+      <span class="reveal d1">本気を出すのが、怖いんじゃない。</span><br>
+      <span class="reveal d2">もう<span class="em">言い訳ができなくなる</span>のが、怖いんだ。</span>
+      <span class="break reveal d3"><span class="dash">──</span>そのブレーキ、一人で外さなくていい。</span>
+    </h1>
+    <div class="scrollcue reveal d4"><span class="l"></span>SCROLL</div>
+  </div>
+</section>
+
+<!-- 源流ライン -->
+<svg class="stream" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,24 C150,4 300,44 450,24 C600,4 750,44 900,24 C1050,4 1150,34 1200,24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+</svg>
+
+<!-- ===== 問いかけ ===== -->
+<section class="ask">
+  <div class="wrap">
+    <p class="reveal">
+      あなたは今、満たされていますか。<br>
+      外から見れば、きっと十分にうまくいっている。<br>
+      <span class="soft">それなのに、胸の奥でせき止められている何かがある——<br>そんな感覚は、ありませんか。</span>
+    </p>
+  </div>
+</section>
+
+<!-- ===== 思想 ===== -->
+<section class="philosophy">
+  <span class="blob"></span>
+  <div class="wrap">
+    <div class="label reveal">PHILOSOPHY</div>
+    <div class="creed reveal d1">
+      人を変えるのではない。<br>
+      すでにそこに在った本来の姿を、<br>覆っていたものから解き放つ。
+    </div>
+    <p class="lead reveal d2">
+      これは「成長」や「自己改善」の話ではありません。足し算ではなく、<span class="mark">引き算の思想</span>です。新しい自分を手に入れるのではなく、もともと在ったものに、ただ還っていく。武装をほどき、鎧を脱ぎ、せき止めていた流れを取り戻す。その静かなプロセスを、わたしは〝解き放ち〟と呼んでいます。
+    </p>
+
+    <div class="motifs">
+      <div class="motif reveal d1">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M6 30c6-3 10 3 16 0s10-3 16 0M6 22c6-3 10 3 16 0s10-3 16 0M6 38c6-3 10 3 16 0s10-3 16 0"/></svg>
+        <h3>源流とせせらぎ</h3>
+        <p>せき止めていたものが外れ、本来の流れに還っていく。詰まりをほどき、また流れはじめる感覚。</p>
+      </div>
+      <div class="motif reveal d2">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M24 6l12 14H12L24 6z"/><path d="M18 20l6 8 6-8M14 28h20l-10 13L14 28z"/></svg>
+        <h3>鎮守の森</h3>
+        <p>鎧を脱いでいい、静かで安全な場所。誰の期待にも応えなくていい、一人の人間に戻れる時間。</p>
+      </div>
+      <div class="motif reveal d3">
+        <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="24" cy="16" r="11"/><path d="M24 27v15M18 36l6-4 6 4"/></svg>
+        <h3>生命の樹</h3>
+        <p>解き放たれた先にあるのは、自然に伸びていく姿。育てるのではなく、ただ陽光の下で育っていく。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<svg class="stream" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,24 C150,44 300,4 450,24 C600,44 750,4 900,24 C1050,44 1150,14 1200,24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+</svg>
+
+<!-- ===== 物語 ===== -->
+<section class="story">
+  <div class="wrap">
+    <div class="label reveal">STORY</div>
+    <div class="stitle reveal d1">還る場所</div>
+    <div class="narr">
+      <p class="reveal">わたしは長いあいだ、「うまくやる」人間でした。大手広告会社で放送局や大型イベントの企画に携わり、数字で結果を出してきた。求められれば応え、期待されれば超える。傍から見れば、何の問題もない人生だったと思います。</p>
+      <p class="reveal">けれど夜になると、分からなくなることがありました。これは本当に、自分が望んだものなのか。胸の奥に、せき止められた流れのようなものがある。声にすると大げさになるから、いつも飲み込んでいました。お酒と一緒に。</p>
+      <hr class="rule">
+      <p class="reveal">わたしにとってお酒は、ブレーキでした。正確には、ブレーキを踏んでいる自分を見ないで済ませるための道具です。本気を出さなければ、失敗もしない。言い訳の内側にいれば、傷つかずに済む。<em>怖かったのは、本気を出すことじゃない。本気を出したら、もう言い訳ができなくなる</em>——そのことが、何より怖かったんです。</p>
+      <p class="reveal">手放したのは、ある日の決意というより、小さな違和感の積み重ねでした。お酒のない日が、一日、また一日と続いていく。最初は静寂が怖かった。けれどしばらくすると、気づいたんです。せき止めていたのは、お酒じゃなかった。いつも、自分自身だったということに。</p>
+      <hr class="rule">
+      <p class="reveal punch">流れが戻ってくる感覚がありました。<br>源流に、ゆっくりと還っていくような。</p>
+      <p class="reveal">誰かに変えられたわけじゃない。もともと在ったものが、覆いを外されただけ。まわりを見渡すと、同じ場所で立ち止まっている人が、たくさんいることに気づきました。満たされているはずなのに満たされない人。うまくやることに慣れすぎて、本音が遠くなった人。かつてのわたしです。</p>
+      <p class="reveal">だから今、わたしは解き放つ側に回りました。人を変えようとは思いません。鎧を脱いでいい場所を用意して、その人がもともと持っていた流れを、一緒に取り戻すだけです。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 変容 ===== -->
+<section class="shift">
+  <span class="blob"></span>
+  <div class="wrap">
+    <div class="label reveal">SHIFT</div>
+    <div class="stitle reveal d1">ここで起きる、静かな変化</div>
+    <div class="rows">
+      <div class="row reveal"><div class="from">武装して、生きる</div><div class="arr">→</div><div class="to">鎧を脱いで、素のままでいられる</div></div>
+      <div class="row reveal"><div class="from">言い訳の内側に隠れる</div><div class="arr">→</div><div class="to">怖さごと、前に進む覚悟を持てる</div></div>
+      <div class="row reveal"><div class="from">自分を責めつづける</div><div class="arr">→</div><div class="to">自分の源流に、静かに還っていく</div></div>
+      <div class="row reveal"><div class="from">一人で抱えこむ</div><div class="arr">→</div><div class="to">ブレーキを、一緒に外せる相手がいる</div></div>
+    </div>
+  </div>
+</section>
+
+<svg class="stream" viewBox="0 0 1200 46" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0,24 C150,4 300,44 450,24 C600,4 750,44 900,24 C1050,4 1150,34 1200,24" fill="none" stroke="currentColor" stroke-width="1.4"/>
+</svg>
+
+<!-- ===== 提供内容 ===== -->
+<section class="offer">
+  <div class="wrap">
+    <div class="label reveal">SESSION</div>
+    <div class="stitle reveal d1">解き放ちの、進み方</div>
+    <div class="steps">
+      <div class="step reveal"><div><h4>静かに、聴く</h4><p>まずは何も整えなくて大丈夫です。今いる場所と、せき止められている感覚を、ただ言葉にしていきます。</p></div></div>
+      <div class="step reveal"><div><h4>ブレーキの正体を見る</h4><p>何があなたを止めているのか。責めるためではなく、解くために、その輪郭を一緒に確かめます。</p></div></div>
+      <div class="step reveal"><div><h4>源流へ還る</h4><p>本来の流れを取り戻すための小さな一歩を決めます。大きく変えるのではなく、覆いを一枚ずつ外していく。</p></div></div>
+    </div>
+    <p class="note">※ セッションの形式・回数・料金など、具体的な提供内容はここに差し替えてください。</p>
+  </div>
+</section>
+
+<!-- ===== CTA ===== -->
+<section class="cta">
+  <span class="blob c1"></span><span class="blob c2"></span>
+  <div class="wrap">
+    <p class="invite reveal">そのブレーキ、<br>一人で外さなくていい。</p>
+    <p class="sub reveal d1">まずは30分、話してみませんか。<br>あなたが本来の自分に還るための、静かな場所がここにあります。</p>
+    <a href="https://line.me/R/ti/p/@765saarz" class="btn reveal d2" target="_blank" rel="noopener">無料相談を申し込む</a>
+    <p class="ml reveal d3">考えていることを、定期的に届けています。&nbsp;<a href="#">ニュースレターを受け取る →</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="sig">解き放ちの哲学</div>
+    <small>TOKIHANACHI no TETSUGAKU</small>
+  </div>
+</footer>
+
+<script>
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.16,rootMargin:'0px 0px -8% 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // ヒーローは読み込み直後に出す
+  window.addEventListener('load',()=>{
+    document.querySelectorAll('.hero .reveal').forEach(el=>el.classList.add('in'));
+  });
+</script>
+</body>
+</html>
